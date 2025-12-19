@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts
+build/
+dist/
+*.exe
+*.spec
+
+# Large files
+*.zip
+
+# Output files
+output_test/
+
+# IDE
+.vscode/
+.idea/

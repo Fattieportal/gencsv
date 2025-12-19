@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "mbo_date_color": "#FF7D00",
+    "hbo_date_color": "#C7EF95",
+    "event_box_color": "#000000",
+    "text_color_on_mbo": "#FFFFFF",
+    "text_color_on_hbo": "#000000",
+    "text_color_on_black": "#FFFFFF",
+    "background_color": "#FAFAFA"
+  },
+  "background_image": {
+    "enabled": true,
+    "path": "estee-janssens-zni0zgb3bkQ-unsplash.jpg",
+    "opacity": 0.3
+  },
+  "titles": {
+    "mbo": "Open dagen mbo: ontdek wat bij jou past!",
+    "hbo": "Open dagen: ontdek wat bij jou past!"
+  }
+}

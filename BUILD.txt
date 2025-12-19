@@ -1,0 +1,66 @@
+# BUILD INSTRUCTIONS FOR WINDOWS EXE
+# Open Dagen Slide Generator
+
+## Prerequisites
+1. Install Python 3.8+ from python.org
+2. Install all dependencies:
+   pip install -r requirements.txt
+
+## Font Setup (OPTIONAL but recommended)
+1. Download Open Sans from: https://fonts.google.com/specimen/Open+Sans
+2. Create a 'fonts' folder in project root
+3. Place these files in the fonts folder:
+   - OpenSans-Regular.ttf
+   - OpenSans-Bold.ttf
+
+## Build Steps
+
+### Option 1: With Custom Fonts (Recommended)
+pyinstaller --onefile --windowed --name "OpenDagenGenerator" --add-data "fonts;fonts" app.py
+
+### Option 2: Without Custom Fonts (uses system Arial)
+pyinstaller --onefile --windowed --name "OpenDagenGenerator" app.py
+
+### Option 3: With Custom Icon (if you have one)
+pyinstaller --onefile --windowed --name "OpenDagenGenerator" --add-data "fonts;fonts" --icon=icon.ico app.py
+
+## After Building
+1. The EXE will be in: dist\OpenDagenGenerator.exe
+2. Test the EXE on a clean Windows machine (without Python)
+3. Distribute the single EXE file to users
+
+## PyInstaller Flags Explained
+--onefile          : Bundle everything into a single .exe
+--windowed         : Hide console window (GUI only)
+--name             : Name of the output executable
+--add-data         : Include additional files (fonts folder)
+--icon             : Set custom application icon (optional)
+
+## Troubleshooting
+
+### Problem: "Module not found" error when running EXE
+Solution: Make sure all imports in app.py use relative imports and all modules are in same folder
+
+### Problem: Fonts not found in EXE
+Solution: Verify fonts folder structure and use --add-data correctly
+
+### Problem: EXE is very large (>50MB)
+Solution: This is normal! PyInstaller bundles Python runtime and all dependencies
+
+### Problem: Antivirus flags the EXE
+Solution: This is common with PyInstaller. Submit to antivirus vendor as false positive
+
+## Distribution Checklist
+☐ Test EXE on clean Windows 10/11 machine
+☐ Verify CSV import works (test with example CSVs)
+☐ Verify both landscape and portrait generation
+☐ Check output images are correct (1920x1080 and 1080x1920)
+☐ Test with MBO and HBO CSV formats
+☐ Verify fonts render correctly (or fallback to Arial)
+
+## File Size Reference
+Expected EXE size: 40-60 MB (due to bundled Python + Pillow + pandas)
+
+## Version Info
+To add version info to EXE, create version_info.txt and use:
+pyinstaller --onefile --windowed --version-file=version_info.txt --name "OpenDagenGenerator" app.py
